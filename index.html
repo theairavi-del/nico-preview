@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nico Maggioli Portfolio</title>
+    <meta name="description" content="Nico Maggioli portfolio - Dataset Since 2014, 179+ items" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <link rel="icon" type="image/png" href="/nm_fav.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260213-3" />
+    <style>
+/* CRITICAL CSS - Inline to ensure it loads */
+:root {
+  --bg: #070708;
+  --line: #1f2024;
+  --line-soft: #212228;
+  --text: #d3d3d9;
+  --muted: #a3a3ab;
+  --chip: #18191f;
+  --card-bg: #0f1014;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+html, body { margin: 0; min-height: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); }
+.app-shell { min-height: 100vh; }
+.topbar { position: sticky; top: 0; z-index: 40; height: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(7,7,8,0.97); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+.search-link { font-weight: 600; font-size: 16px; letter-spacing: -0.2px; }
+.top-nav { display: flex; align-items: center; gap: 6px; }
+.top-nav-link { min-height: 34px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; color: #ababb4; border: 1px solid transparent; }
+.top-nav-link.is-active { color: var(--text); border-color: var(--line-soft); background: rgba(255,255,255,0.03); }
+.page-shell { padding: 40px 18px 64px; }
+.channel-head { margin-bottom: 18px; }
+.channel-title { margin: 0 0 8px; font-weight: 700; font-size: clamp(28px, 4vw, 46px); letter-spacing: -0.8px; line-height: 1.15; }
+.channel-subtitle { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.channel-subtitle-single-line { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.channel-meta { margin-top: 30px; display: grid !important; visibility: visible !important; opacity: 1 !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 16px; }
+.meta-col { border-top: 1px solid var(--line-soft); padding-top: 8px; }
+.meta-col h2 { margin: 0 0 8px; color: #ababb4; font-size: 16px; font-weight: 500; }
+.meta-list { margin: 0; }
+.meta-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line-soft); padding: 4px 0; }
+.meta-list dt { color: var(--muted); font-size: 14px; }
+.meta-list dd { margin: 0; color: #d7d7de; font-size: 14px; text-align: right; }
+.meta-tags { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.meta-tags li { border: 1px solid var(--line-soft); background: var(--chip); color: #c5c6cd; font-size: 13px; line-height: 1.35; padding: 8px 10px; }
+.status-pill { margin: 16px 0 0; padding: 6px 12px; font-size: 13px; color: var(--muted); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 8px; }
+.board-wrap { margin-top: 30px; }
+.board { column-count: 4; column-gap: 18px; }
+.pin-card { min-width: 0; margin: 0 0 18px; break-inside: avoid; display: inline-block; width: 100%; background: var(--card-bg); border: 1px solid var(--line-soft); }
+.pin-card-image { min-width: 0; width: 100%; display: block; }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty-state h2 { margin: 0 0 12px; font-size: 20px; }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(7,7,8,0.98); display: none; flex-direction: column; }
+.lightbox-close { position: absolute; top: 16px; right: 16px; z-index: 10; padding: 10px 16px; background: rgba(255,255,255,0.1); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
+.lightbox-content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+.lightbox-content img, .lightbox-content video { max-width: 100%; max-height: 80vh; object-fit: contain; }
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); padding: 16px; background: rgba(255,255,255,0.1); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+@media (max-width: 1400px) {
+  .board { column-count: 3; }
+  .channel-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 940px) {
+  .board { column-count: 2; }
+  .channel-meta { grid-template-columns: 1fr; margin-top: 24px; }
+}
+@media (max-width: 600px) {
+  .board { column-count: 1; }
+  .topbar { height: 50px; }
+  .page-shell { padding: 24px 14px 40px; }
+  .channel-title { font-size: 26px; }
+}
+</style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="brand-mark" href="/" aria-label="Home">
+            <img src="/logo-nm.png" alt="Nico Maggioli logo" loading="eager" decoding="async" />
+          </a>
+          <a class="search-link" href="/" aria-label="Portfolio home">Nico Maggioli</a>
+        </div>
+
+        <div class="topbar-right">
+          <nav class="top-nav" aria-label="Site">
+            <a class="top-nav-link is-active" href="/">Work</a>
+            <a class="top-nav-link" href="/projects.html">Projects</a>
+            <a class="top-nav-link" href="/about.html">About</a>
+            <a class="top-nav-link" href="/contact.html">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="page-shell">
+        <section class="channel-head">
+          <h1 class="channel-title">Nico Maggioli / Design Lab / Live Work Archive</h1>
+          <p class="channel-subtitle channel-subtitle-single-line">
+            Creative strategy, visual identity, and 3D-driven systems. This board is a collection of my&nbsp;work&nbsp;throughout&nbsp;the&nbsp;years.
+          </p>
+        </section>
+
+        <section class="channel-meta" aria-label="Portfolio details" style="display: grid !important; visibility: visible !important; opacity: 1 !important; margin-top: 30px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 16px;">
+          <article class="meta-col">
+            <h2>Dataset</h2>
+            <dl class="meta-list">
+              <div>
+                <dt>Since</dt>
+                <dd id="metaStarted" data-static="true">2014</dd>
+              </div>
+              <div>
+                <dt>Currently At</dt>
+                <dd id="metaModified" data-static="true">Sprout Studios</dd>
+              </div>
+              <div>
+                <dt>Items</dt>
+                <dd id="metaLength" data-static="true">179+</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="meta-col">
+            <h2>Skills</h2>
+            <ul class="meta-tags">
+              <li>Creative strategy</li>
+              <li>Visual identity</li>
+              <li>3D visualization</li>
+              <li>AI-assisted exploration</li>
+            </ul>
+          </article>
+
+          <p class="status-pill" id="statusPill">Connecting...</p>
+        </section>
+
+        <section class="board-wrap">
+          <section class="board" id="board" aria-live="polite"></section>
+          <div class="empty-state" id="emptyState" hidden>
+            <h2>No work uploaded yet</h2>
+            <p>Add media to <code>public/media</code> and it will appear&nbsp;here.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close image">Close</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <figure class="lightbox-content" id="lightboxContent">
+        <img id="lightboxImage" alt="Expanded portfolio image" />
+        <video id="lightboxVideo" muted loop playsinline preload="metadata" hidden></video>
+      </figure>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="pin-card pin-card-image">
+        <button class="pin-button" type="button">
+          <div class="pin-media-slot"></div>
+        </button>
+      </article>
+    </template>
+
+    <script src="/app.js?v=arena-20260214-3" defer></script>
+  </body>
+</html>
